@@ -15,6 +15,7 @@ Gerencie o catálogo de exibição do Site conectado, respeitando os nomes usado
 - Leia [references/mcp.md](references/mcp.md) antes de usar as ferramentas.
 - Todo item novo nasce como rascunho.
 - Diferencie publicação de disponibilidade: um item publicado pode estar indisponível.
+- Trate disponibilidade pelo estoque. Use `get_catalog_stock` antes de `update_catalog_stock`; quantidade zero deixa o item indisponível e o modo infinito remove o limite.
 - Antes de atualizar ou mudar a publicação, leia o item e use o `state_hash` mais recente.
 - Preserve campos que não fazem parte do pedido e confira o resultado com outra leitura.
 - Mova itens ou exclua categorias somente após pedido e autorização explícitos.
@@ -30,4 +31,11 @@ Gerencie o catálogo de exibição do Site conectado, respeitando os nomes usado
 - `gallery_media_ids` é a galeria ordenada e aceita até 20 imagens.
 - Consulte ou envie imagens pelas ferramentas da galeria antes de associar seus IDs ao item.
 - A geração de imagens acontece no Codex; o MCP apenas consulta, envia e associa os arquivos.
+
+## Personalizações
+
+- `catalog_data.customizations` é a estrutura pronta para exibição; `customizations` contém os vínculos editáveis `{id, available}` da biblioteca.
+- Consulte a biblioteca antes de criar um componente para evitar duplicatas.
+- Ao editar uma personalização compartilhada, mostre os itens afetados e confirme se a mudança vale para todos ou somente para um.
+- Se `customizations_unavailable` for verdadeiro, leia `legacy_customizations`, crie ou localize os componentes atuais e use `migrate_catalog_item_customizations` para substituir todas as referências antigas.
 

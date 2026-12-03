@@ -31,7 +31,7 @@ Componentes interativos possuem somente um nome e um HTML. O ID numérico é cri
 3. Para editar, leia o componente exato e altere seu HTML no próprio registro.
 4. Para criar, gere um nome curto e claro quando o usuário não tiver informado um.
 5. Gere uma raiz HTML com ID, um `<style>` com CSS direto e um `<script>` que localize essa raiz pelo próprio ID.
-6. Use `create_media_component` para criar e `update_media_component` para editar.
+6. Use `create_media_component` para criar, `update_media_component` para editar e `rename_media_component` para alterar somente o nome.
 7. Quando houver uma mídia exata da página, prefira a operação combinada de criar ou editar e aplicar.
 8. Para aplicar um componente existente, use `apply_media_component_to_page` com o nome e o alvo responsivo.
 9. Depois da escrita, releia o componente. Quando houver aplicação, confira também a página e o `src`.

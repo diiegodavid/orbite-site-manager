@@ -25,10 +25,13 @@ O `src` não é uma coluna. O Site o gera como `/media-component/{id}/`.
 | --- | --- |
 | Criar | `create_media_component` |
 | Editar o próprio registro | `update_media_component` |
+| Renomear sem reenviar HTML | `rename_media_component` |
 | Excluir | `delete_media_component` |
 | Aplicar na mídia de uma página | `apply_media_component_to_page` |
 | Criar e aplicar | `create_media_component_and_apply` |
 | Editar e aplicar | `update_media_component_and_apply` |
+
+Ao editar ou renomear, calcule o SHA-256 do `html` lido e envie em `expected_html_hash` quando a ferramenta disponibilizar esse campo. Se o componente mudar durante o trabalho, faça nova leitura em vez de sobrescrever a versão mais recente.
 
 Criação e edição recebem somente `name` e `html`. O Site valida o documento e devolve o registro salvo. Não envie ID, status, versão, manifesto, runtime, hash de validação ou dados de publicação.
 
