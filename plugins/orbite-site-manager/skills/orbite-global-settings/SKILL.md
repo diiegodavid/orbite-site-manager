@@ -23,25 +23,29 @@ Gerencie o Design System do Site sem inventar chaves e sem alterar configuraçõ
 ## Fluxo
 
 1. Leia [references/mcp.md](references/mcp.md).
-2. Escolha o fluxo correto:
+2. Quando esta skill vier do construtor de Sites, respeite o cenário já diagnosticado:
+   - Site vazio: compare as áreas suportadas no destino com a referência e proponha somente a base necessária;
+   - Site existente com página nova: preserve as configurações atuais, reutilize coleções compatíveis e crie algo global somente quando a página realmente precisar.
+3. Escolha o fluxo correto:
    - campos de uma área, inclusive listas marcadas como `writable`: `list_global_settings_areas` e `get_global_settings_context`;
    - Equipe, Depoimentos, Tabela de preços, Formulários, configuração da Agenda, Dúvidas comuns e Logos: `list_global_collections` e `get_global_collection_context`;
    - agendamentos de visitantes: use somente as ferramentas próprias de agendamentos.
-3. Quando o usuário citar uma versão anterior, data, hora ou característica antiga, consulte primeiro a evolução dos campos ou a lista de pontos históricos. Abra somente o contexto das candidatas e compare com o estado atual.
-4. Se houver mais de uma candidata ou se não estiver claro qual campo representa a característica descrita, mostre as opções e peça ao usuário para escolher.
-5. Explique em linguagem simples o valor atual, a parte antiga escolhida, a menor mudança proposta e tudo o que será preservado.
-6. Peça autorização antes de gravar.
-7. Releia o contexto atual e grave com o hash mais recente:
+4. Quando o usuário citar uma versão anterior, data, hora ou característica antiga, consulte primeiro a evolução dos campos ou a lista de pontos históricos. Abra somente o contexto das candidatas e compare com o estado atual.
+5. Se houver mais de uma candidata ou se não estiver claro qual campo representa a característica descrita, mostre as opções e peça ao usuário para escolher.
+6. Explique em linguagem simples o valor atual, a parte antiga escolhida, a menor mudança proposta e tudo o que será preservado.
+7. Peça autorização antes de gravar.
+8. Releia o contexto atual e grave com o hash mais recente:
    - campos simples: `update_global_settings_context`;
    - coleções: `update_global_collection` com uma operação por chamada.
-8. Se a ferramenta devolver impacto e um `confirmation_token`, mostre esse impacto e peça uma nova autorização. Só então repita exatamente a mesma mudança com o token descartável. Não confirme automaticamente.
-9. Consulte novamente o mesmo recurso e confirme o resultado.
+9. Se a ferramenta devolver impacto e um `confirmation_token`, mostre esse impacto e peça uma nova autorização. Só então repita exatamente a mesma mudança com o token descartável. Não confirme automaticamente.
+10. Consulte novamente o mesmo recurso e confirme o resultado.
 
 Se o hash estiver desatualizado, releia a área e apresente novamente a proposta. Não repita a gravação automaticamente.
 
 ## Limites
 
 - As sete coleções catalogadas usam o fluxo de coleções. Outras listas da área podem usar o fluxo contextual somente quando a consulta indicar `writable: true`. Não tente contornar uma proteção usando o JSON amplo.
+- O modelo pode inspirar valores e estrutura, mas não cria uma chave, área ou coleção que não exista no contrato do Site conectado.
 - Formulários gerenciam campos, modelos e relações. Respostas e contatos enviados não pertencem a esta skill.
 - O contexto da configuração da Agenda não inclui os agendamentos de visitantes.
 - Conteúdo de páginas pertence a `$orbite-page-builder`.

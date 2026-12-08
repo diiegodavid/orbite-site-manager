@@ -7,6 +7,8 @@ description: Crie, duplique e edite páginas do Orbite usando somente templates 
 
 Construa o conteúdo da página o mais próximo possível da referência usando os templates e o Design System já disponíveis no Site.
 
+Quando o pedido envolver um Site completo, várias páginas ou coordenação entre páginas, menu e configurações, use `$orbite-site-builder` como orquestrador.
+
 ## Regras obrigatórias
 
 - A chamada desta skill não autoriza edições automaticamente. Primeiro faça um diagnóstico curto, apresente as soluções e peça autorização para implementar.

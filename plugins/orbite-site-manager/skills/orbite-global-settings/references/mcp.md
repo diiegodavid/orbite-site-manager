@@ -33,6 +33,8 @@ A consulta retorna:
 
 Use o ID da área devolvido pela listagem. Quando o pedido envolver poucos campos, informe suas chaves em `keys` para reduzir o contexto.
 
+Quando o Site estiver vazio e houver uma referência oficial, o orquestrador pode usar `list_site_template_settings_areas` e `get_site_template_settings_context` para inspiração. Compare sempre com as áreas e os campos do destino. Em um Site existente que recebeu apenas uma página nova, consulte somente as configurações exigidas por essa página e preserve o restante.
+
 Uma lista que não pertence às sete coleções abaixo pode ser alterada neste fluxo somente quando seu campo vier com `writable: true`. Campos marcados como somente leitura precisam do gerenciador indicado pelo próprio contexto.
 
 ## Atualização
