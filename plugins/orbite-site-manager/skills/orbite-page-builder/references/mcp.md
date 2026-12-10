@@ -105,4 +105,4 @@ Para alterar configurações globais, use `$orbite-global-settings`. Não envie 
 4. Use o ID ou a URL confirmados pelo retorno do MCP no JSON da página.
 5. Confira a imagem no navegador.
 
-Não exclua imagens da galeria por este fluxo. O upload aceita PNG, JPEG e WebP com até 10 MB.
+Não exclua imagens da galeria por este fluxo. O upload aceita PNG, JPEG, WebP e SVG seguro com até 10 MB. O SVG é limpo antes de ser salvo e aceita somente formas vetoriais simples e animação linear de opacidade.
